@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Emergency - LIFELINE SURAT</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+  <h1 class="logo">LIFELINE SURAT</h1>
+  <nav>
+    <a href="../index.html">Home</a>
+    <a href="hospitals.html">Hospitals</a>
+    <a href="emergency.html">Emergency</a>
+    <a href="firstaid.html">First Aid</a>
+    <a href="chatbot.html">Chatbot</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>🚨 Emergency Mode</h2>
+  <p>One-click life-saving actions</p>
+</section>
+
+<section class="features">
+
+  <div class="card">
+    <h3>📞 Call Ambulance</h3>
+    <a href="tel:108" class="btn" style="background:red;">CALL 108</a>
+  </div>
+
+  <div class="card">
+    <h3>🏥 Find Hospitals</h3>
+    <a href="hospitals.html" class="btn">OPEN HOSPITALS</a>
+  </div>
+
+  <div class="card">
+    <h3>📍 Share Location</h3>
+    <button class="btn" onclick="shareLocation()">SHARE LOCATION</button>
+  </div>
+
+  <div class="card">
+    <h3>⚠️ Purpose</h3>
+    <p>
+      This page is designed for immediate emergency response: calling ambulance, finding hospital, and sharing location.
+    </p>
+  </div>
+
+</section>
+
+<script>
+
+function shareLocation() {
+  if (!navigator.geolocation) {
+    alert("Location not supported");
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(pos => {
+    let lat = pos.coords.latitude;
+    let lon = pos.coords.longitude;
+
+    window.open(`https://www.google.com/maps?q=${lat},${lon}`, "_blank");
+  });
+}
+
+</script>
+
+</body>
+</html>

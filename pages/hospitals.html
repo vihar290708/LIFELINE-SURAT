@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hospitals - LIFELINE SURAT</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+  <header class="navbar">
+    <h1 class="logo">LIFELINE SURAT</h1>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="hospitals.html">Hospitals</a>
+      <a href="emergency.html">Emergency</a>
+      <a href="firstaid.html">First Aid</a>
+      <a href="chatbot.html">Chatbot</a>
+    </nav>
+  </header>
+
+  <section class="hero" style="height:auto; padding:40px 20px;">
+    <div class="hero-content">
+      <h2>🏥 Hospital Finder - Surat</h2>
+      <p>Search hospitals by name, area, type, and emergency availability</p>
+    </div>
+  </section>
+
+  <!-- FILTERS -->
+  <section style="padding:20px; text-align:center;">
+
+    <input 
+      type="text" 
+      id="searchInput" 
+      placeholder="Search hospital or area..."
+      oninput="filterHospitals()"
+      style="padding:10px; width:50%; border-radius:8px; border:none;"
+    />
+
+    <br><br>
+
+    <select id="areaFilter" onchange="filterHospitals()" style="padding:10px;">
+      <option value="all">All Areas</option>
+      <option value="Vesu">Vesu</option>
+      <option value="Adajan">Adajan</option>
+      <option value="Varachha">Varachha</option>
+      <option value="Piplod">Piplod</option>
+      <option value="City Light">City Light</option>
+      <option value="Udhna">Udhna</option>
+      <option value="Athwa Gate">Athwa Gate</option>
+      <option value="Majura Gate">Majura Gate</option>
+      <option value="Ring Road">Ring Road</option>
+      <option value="Dumas Road">Dumas Road</option>
+    </select>
+
+    <select id="typeFilter" onchange="filterHospitals()" style="padding:10px;">
+      <option value="all">All Types</option>
+      <option value="Government">Government</option>
+      <option value="Private">Private</option>
+    </select>
+
+    <label style="color:white; margin-left:10px;">
+      <input type="checkbox" id="emergencyToggle" onchange="filterHospitals()">
+      Emergency Only
+    </label>
+
+  </section>
+
+  <!-- RESULTS -->
+  <section id="hospitalList" class="features"></section>
+
+  <script>
+    let hospitalsData = [];
+
+    fetch("../data/hospitals.json")
+      .then(res => res.json())
+      .then(data => {
+        hospitalsData = data;
+        displayHospitals(data);
+      });
+
+    function displayHospitals(data) {
+      const container = document.getElementById("hospitalList");
+      container.innerHTML = "";
+
+      if (data.length === 0) {
+        container.innerHTML = "<p style='color:white'>No hospitals found</p>";
+        return;
+      }
+
+      data.forEach(h => {
+        container.innerHTML += `
+          <div class="card">
+            <h3>${h.name}</h3>
+            <p><b>Area:</b> ${h.area}</p>
+            <p><b>Type:</b> ${h.type}</p>
+            <p><b>Phone:</b> ${h.phone}</p>
+            <p><b>Services:</b> ${h.services.join(", ")}</p>
+
+            <a 
+              href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.name + " " + h.area + " Surat")}" 
+              target="_blank"
+              class="btn"
+              style="display:inline-block; margin-top:10px;"
+            >
+              📍 View on Map
+            </a>
+          </div>
+        `;
+      });
+    }
+
+    function filterHospitals() {
+      let search = document.getElementById("searchInput").value.toLowerCase();
+      let area = document.getElementById("areaFilter").value;
+      let type = document.getElementById("typeFilter").value;
+      let emergencyOnly = document.getElementById("emergencyToggle").checked;
+
+      let filtered = hospitalsData.filter(h => {
+
+        let matchSearch =
+          h.name.toLowerCase().includes(search) ||
+          h.area.toLowerCase().includes(search);
+
+        let matchArea = area === "all" || h.area === area;
+        let matchType = type === "all" || h.type === type;
+        let matchEmergency = !emergencyOnly || h.emergency === true;
+
+        return matchSearch && matchArea && matchType && matchEmergency;
+      });
+
+      displayHospitals(filtered);
+    }
+  </script>
+
+</body>
+</html>

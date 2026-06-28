@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chatbot - LIFELINE SURAT</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+  <h1 class="logo">LIFELINE SURAT</h1>
+  <nav>
+    <a href="../index.html">Home</a>
+    <a href="hospitals.html">Hospitals</a>
+    <a href="emergency.html">Emergency</a>
+    <a href="firstaid.html">First Aid</a>
+    <a href="chatbot.html">Chatbot</a>
+  </nav>
+</header>
+
+<!-- DISCLAIMER -->
+<div style="background:#1f2937; padding:12px; margin:15px; border-radius:10px; color:#fbbf24;">
+⚠️ <b>Medical Disclaimer:</b> This chatbot only provides first-aid guidance and emergency awareness.  
+It does NOT diagnose internal injuries or replace a doctor.  
+For serious cases (internal bleeding, unconsciousness, chest trauma), call <b>108</b> immediately.
+</div>
+
+<section class="hero" style="padding:20px;">
+  <h2>🤖 Emergency Assistant Bot</h2>
+  <p>Instant first-aid guidance for injuries & symptoms</p>
+</section>
+
+<section style="display:flex; justify-content:center; padding:20px;">
+  <div style="width:70%; background:#111827; padding:20px; border-radius:12px;">
+
+    <div id="chatBox" style="height:320px; overflow-y:auto; background:#0b0f14; padding:10px; border-radius:8px;"></div>
+
+    <br>
+
+    <input id="userInput"
+      placeholder="Type: burn, bleeding, chest pain, fracture..."
+      style="width:75%; padding:10px; border-radius:6px; border:none;">
+
+    <button class="btn" onclick="sendMessage()">Send</button>
+
+  </div>
+</section>
+
+<script>
+
+function sendMessage() {
+  let input = document.getElementById("userInput");
+  let box = document.getElementById("chatBox");
+
+  let msg = input.value.trim();
+  if (!msg) return;
+
+  box.innerHTML += `<p><b>You:</b> ${msg}</p>`;
+
+  let reply = getReply(msg.toLowerCase());
+
+  box.innerHTML += `<p style="color:#ff3b3b;"><b>Bot:</b> ${reply}</p>`;
+
+  input.value = "";
+  box.scrollTop = box.scrollHeight;
+}
+
+// 📍 OPTIONAL: NEARBY HOSPITAL
+function openHospitals() {
+  if (!navigator.geolocation) return "Location not supported";
+
+  navigator.geolocation.getCurrentPosition(pos => {
+    let lat = pos.coords.latitude;
+    let lon = pos.coords.longitude;
+    window.open(`https://www.google.com/maps/search/hospitals/@${lat},${lon},15z`, "_blank");
+  });
+
+  return "📍 Opening nearby hospitals...";
+}
+
+// 🤖 MAIN LOGIC
+function getReply(msg) {
+
+  if (msg.includes("no breathing") || msg.includes("not breathing")) {
+    return "🚨 Emergency: Start CPR immediately and call 108.";
+  }
+
+  if (msg.includes("heart") || msg.includes("chest")) {
+    return "🚨 Possible heart issue. Call 108 immediately.";
+  }
+
+  if (msg.includes("bleeding")) {
+    return "🩸 Apply strong pressure. Do NOT remove cloth. Seek hospital.";
+  }
+
+  if (msg.includes("burn")) {
+    return "🔥 Cool with running water for 10–15 minutes.";
+  }
+
+  if (msg.includes("fracture") || msg.includes("bone")) {
+    return "🦴 Do not move injured area. Immobilize and seek help.";
+  }
+
+  if (msg.includes("snake")) {
+    return "🐍 Keep still. Do NOT cut or suck wound. Go to hospital.";
+  }
+
+  if (msg.includes("electric")) {
+    return "⚡ Turn off power source before touching victim.";
+  }
+
+  if (msg.includes("choking")) {
+    return "🫁 Perform back blows or Heimlich maneuver if trained.";
+  }
+
+  if (msg.includes("fever")) {
+    return "🤒 Rest, fluids, and monitor temperature.";
+  }
+
+  return "⚠️ I provide only first-aid guidance. For serious issues call 108 or visit hospital.";
+}
+
+</script>
+
+</body>
+</html>

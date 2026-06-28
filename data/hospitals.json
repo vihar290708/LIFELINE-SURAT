@@ -1,0 +1,137 @@
+[
+  {
+    "name": "New Civil Hospital",
+    "area": "Majura Gate",
+    "type": "Government",
+    "emergency": true,
+    "phone": "108",
+    "address": "Majura Gate, Surat",
+    "services": ["Emergency", "Trauma Care", "ICU", "Surgery"]
+  },
+  {
+    "name": "SMIMER Hospital",
+    "area": "Athwa Gate",
+    "type": "Government",
+    "emergency": true,
+    "phone": "108",
+    "address": "Athwa Gate, Surat",
+    "services": ["Emergency", "General Medicine", "ICU"]
+  },
+  {
+    "name": "Kiran Hospital",
+    "area": "Varachha",
+    "type": "Private",
+    "emergency": true,
+    "phone": "0261-7161111",
+    "address": "Varachha Road, Surat",
+    "services": ["Cardiology", "Neurology", "Emergency", "ICU"]
+  },
+  {
+    "name": "Apple Hospital",
+    "area": "Udhna",
+    "type": "Private",
+    "emergency": true,
+    "phone": "0261-2271800",
+    "address": "Udhna Darwaja, Surat",
+    "services": ["Orthopedic", "Emergency", "Surgery"]
+  },
+  {
+    "name": "SIDS Hospital",
+    "area": "Vesu",
+    "type": "Private",
+    "emergency": true,
+    "phone": "0261-2635555",
+    "address": "Vesu Main Road, Surat",
+    "services": ["Multi-speciality", "ICU", "Emergency"]
+  },
+  {
+    "name": "Sunshine Global Hospital",
+    "area": "Dumas Road",
+    "type": "Private",
+    "emergency": true,
+    "phone": "0261-4004444",
+    "address": "Dumas Road, Surat",
+    "services": ["Cardiology", "Neurology", "Emergency", "ICU"]
+  },
+  {
+    "name": "Mahavir Super Speciality Hospital",
+    "area": "Ring Road",
+    "type": "Private",
+    "emergency": true,
+    "phone": "0261-2460000",
+    "address": "Ring Road, Surat",
+    "services": ["Cancer Care", "Surgery", "Emergency"]
+  },
+  {
+    "name": "Aayush Hospital",
+    "area": "Piplod",
+    "type": "Private",
+    "emergency": true,
+    "phone": "0261-1234567",
+    "address": "Piplod Main Road, Surat",
+    "services": ["Emergency", "General Surgery"]
+  },
+  {
+    "name": "BAPS Hospital",
+    "area": "Adajan",
+    "type": "Private",
+    "emergency": true,
+    "phone": "0261-2781000",
+    "address": "Adajan, Surat",
+    "services": ["Multi-speciality", "Emergency", "ICU"]
+  },
+  {
+    "name": "Sunshine Global Cardiac Center",
+    "area": "City Light",
+    "type": "Private",
+    "emergency": true,
+    "phone": "0261-4004500",
+    "address": "City Light, Surat",
+    "services": ["Cardiology", "Heart Surgery", "Emergency"]
+  },
+  {
+    "name": "Civil Dispensary Katargam",
+    "area": "Katargam",
+    "type": "Government",
+    "emergency": true,
+    "phone": "108",
+    "address": "Katargam, Surat",
+    "services": ["Emergency", "General Care"]
+  },
+  {
+    "name": "Rander Urban Health Center",
+    "area": "Rander",
+    "type": "Government",
+    "emergency": true,
+    "phone": "108",
+    "address": "Rander, Surat",
+    "services": ["Primary Care", "Emergency"]
+  },
+  {
+    "name": "Vedant Hospital",
+    "area": "Ved Road",
+    "type": "Private",
+    "emergency": true,
+    "phone": "0261-5551212",
+    "address": "Ved Road, Surat",
+    "services": ["Emergency", "ICU", "Surgery"]
+  },
+  {
+    "name": "Shalby Hospital Surat",
+    "area": "Piplod",
+    "type": "Private",
+    "emergency": true,
+    "phone": "0261-6667777",
+    "address": "Piplod, Surat",
+    "services": ["Orthopedic", "Joint Replacement", "Emergency"]
+  },
+  {
+    "name": "V4U Hospital",
+    "area": "Bhatar",
+    "type": "Private",
+    "emergency": true,
+    "phone": "0261-7778888",
+    "address": "Bhatar, Surat",
+    "services": ["Emergency", "Surgery", "ICU"]
+  }
+]
